@@ -1,0 +1,125 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{Gezgin Satıcı Problemi'nde Derin Pekiştirmeli Öğrenme ve Açgözlü Algoritmaların Karşılaştırılması}
+
+\author{
+\IEEEauthorblockN{Burak Ali Akbulut}
+\IEEEauthorblockA{
+Yazılım Mühendisliği Bölümü \\
+Celal Bayar Üniversitesi \\
+E-posta: 232804002@ogr.cbu.edu.tr
+}
+}
+
+\maketitle
+
+\begin{abstract}
+Gezgin Satıcı Problemi (TSP), en bilinen NP-Zor optimizasyon problemlerinden biridir. Bu çalışmada, Derin Pekiştirmeli Öğrenme (DPÖ) tabanlı bir Q-Ağ modeli geliştirilmiş ve klasik Açgözlü (Greedy) algoritma ile karşılaştırılmıştır. Deneysel sonuçlar, DPÖ ajanının eğitim sürecindeki yakınsama davranışını göstermekte ve iki yöntemin rota kalitesini karşılaştırmaktadır. Küçük ölçekli veri kümelerinde Açgözlü algoritma daha kısa yollar üretirken, DPÖ modeli öğrenme kabiliyeti ve uyarlanabilir optimizasyon davranışı sergilemiştir.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Gezgin Satıcı Problemi, Derin Pekiştirmeli Öğrenme, Q-Öğrenme, Açgözlü Algoritma, NP-Zor Problemler
+\end{IEEEkeywords}
+
+\section{Giriş}
+
+Gezgin Satıcı Problemi (TSP), tüm şehirleri tam olarak bir kez ziyaret ederek başlangıç noktasına dönen en kısa rotayı bulmayı amaçlayan bir kombinatoryal optimizasyon problemidir.
+
+TSP, NP-Zor sınıfında yer aldığından, kesin algoritmalar büyük veri kümelerinde hesaplama açısından maliyetli hale gelir. Bu nedenle sezgisel ve öğrenme tabanlı yaklaşımlar sıklıkla kullanılmaktadır.
+
+Bu projede, Derin Q-Ağ (DQN) tabanlı bir pekiştirmeli öğrenme modeli uygulanmış ve rota kalitesi ile öğrenme performansı açısından Açgözlü algoritma ile karşılaştırılmıştır.
+
+\section{Literatür İncelemesi}
+
+TSP'yi çözmeye yönelik geleneksel yöntemler arasında Dinamik Programlama, Dallanıp Sınırlandırma (Branch and Bound) ve Açgözlü sezgiseller bulunmaktadır. Son yıllarda makine öğrenmesi ve pekiştirmeli öğrenme yaklaşımları daha fazla ilgi görmüştür.
+
+Q-Öğrenme ve Derin Pekiştirmeli Öğrenme yöntemleri, ajanların çevreyle etkileşim yoluyla optimal politikalar öğrenmesine olanak tanır. Bu yöntemler, özellikle geniş arama uzaylarına sahip optimizasyon problemleri için umut vericidir.
+
+\section{Yöntem}
+
+\subsection{Açgözlü Algoritma}
+
+Açgözlü algoritma, her adımda ziyaret edilmemiş en yakın şehri seçer. Hesaplama açısından verimli olmasına rağmen, yerel optimum çözümler üretebilir.
+
+\subsection{Derin Pekiştirmeli Öğrenme Modeli}
+
+DPÖ modeli, Derin Q-Ağ (DQN) mimarisi kullanılarak geliştirilmiştir.
+
+\begin{itemize}
+    \item Durum: Mevcut şehir ve ziyaret edilen şehirler
+    \item Eylem: Bir sonraki şehrin seçimi
+    \item Ödül: Negatif rota mesafesi
+    \item Amaç: Toplam seyahat mesafesini minimize etmek
+\end{itemize}
+
+Model, 500 bölüm (episode) boyunca eğitilmiştir.
+
+\section{Deneysel Sonuçlar}
+
+\subsection{Eğitim Yakınsaması}
+
+Şekil~\ref{fig:reward}, eğitim sürecinde elde edilen toplam ödülün değişimini göstermektedir.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.45\textwidth]{Figure_1.jpeg}
+\caption{DPÖ eğitimi sırasında ödül yakınsama grafiği}
+\label{fig:reward}
+\end{figure}
+
+Grafik, bölüm sayısı arttıkça ajanın daha iyi politikalar öğrendiğini göstermektedir.
+
+\subsection{Rota Karşılaştırması}
+
+Şekil~\ref{fig:routes}, Açgözlü algoritma ve DPÖ modelinin ürettiği rotaları karşılaştırmaktadır.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.48\textwidth]{Figure_2.jpeg}
+\caption{Açgözlü ve DPÖ rotalarının karşılaştırılması}
+\label{fig:routes}
+\end{figure}
+
+Açgözlü algoritma toplam 2.2892 mesafe elde ederken, DPÖ modeli deneysel düzende 3.0943 mesafe üretmiştir.
+
+DPÖ, bu küçük ölçekli örnekte Açgözlü algoritmayı geçememiş olsa da, öğrenme davranışı daha büyük veri kümeleri ve daha uzun eğitim süreleriyle gelişme potansiyeli taşımaktadır.
+
+\section{Sonuç}
+
+Bu çalışmada, Gezgin Satıcı Problemi için Derin Pekiştirmeli Öğrenme ve Açgözlü yaklaşımlar karşılaştırılmıştır.
+
+Deneysel sonuçlar, küçük ölçekli TSP örneklerinde Açgözlü algoritmanın hâlâ oldukça etkili olduğunu göstermiştir. Buna karşın, DPÖ tabanlı yaklaşımlar uyarlanabilir öğrenme davranışı sergilemiş ve daha büyük ve karmaşık optimizasyon senaryolarında rekabetçi olabileceğini göstermiştir.
+
+Gelecek çalışmalar şunları içerebilir:
+\begin{itemize}
+    \item Daha büyük şehir veri kümeleri
+    \item Daha gelişmiş sinir ağı mimarileri
+    \item Deneyim tekrar (experience replay) optimizasyonu
+    \item Pointer Networks ve Transformer tabanlı modeller
+\end{itemize}
+
+\begin{thebibliography}{00}
+
+\bibitem{b1}
+R. Bellman, “Dynamic Programming Treatment of the Travelling Salesman Problem,” Journal of the ACM, 1962.
+
+\bibitem{b2}
+C. Watkins and P. Dayan, “Q-Learning,” Machine Learning, 1992.
+
+\bibitem{b3}
+V. Mnih et al., “Human-level control through deep reinforcement learning,” Nature, 2015.
+
+\bibitem{b4}
+D. Silver et al., “Mastering the game of Go with deep neural networks and tree search,” Nature, 2016.
+
+\end{thebibliography}
+
+\end{document}
